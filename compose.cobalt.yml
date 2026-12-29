@@ -1,0 +1,14 @@
+services:
+  cobalt:
+    image: ghcr.io/zimpatrick/cobalt@sha256:9020807969f7c76e0edff4275e798cdf9921c5d8c343831e519f77325a410414
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    ports:
+      - "127.0.0.1:9000:9000/tcp"
+    environment:
+      API_URL: "http://127.0.0.1:9000/"
+      CUSTOM_INNERTUBE_CLIENT: TV_SIMPLY
+      YOUTUBE_GENERATE_PO_TOKENS: "1"
+      YOUTUBE_USE_ONESIE: "1"
